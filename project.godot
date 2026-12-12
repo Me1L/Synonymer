@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="synonymer"
-config/features=PackedStringArray("4.7", "GL Compatibility")
+run/main_scene="uid://cd88j5k2bav1a"
+config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+synonyms="*uid://h2jw3gxiyori"
 
 [display]
 

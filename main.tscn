@@ -1,3 +1,47 @@
 [gd_scene format=3 uid="uid://cd88j5k2bav1a"]
 
+[ext_resource type="Script" uid="uid://cw2mkognjolli" path="res://main.gd" id="1_ig7tw"]
+
 [node name="Main" type="Node2D" unique_id=2097957892]
+script = ExtResource("1_ig7tw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2030379194]
+
+[node name="UI" type="Control" parent="CanvasLayer" unique_id=1127410357]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/UI" unique_id=138200530]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 266.0
+offset_right = 820.0
+offset_bottom = 297.0
+placeholder_text = "Enter a synonym"
+
+[node name="SynonymLabel" type="RichTextLabel" parent="CanvasLayer/UI" unique_id=632676281]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 142.0
+offset_right = 886.0
+offset_bottom = 194.0
+theme_override_font_sizes/normal_font_size = 34
+bbcode_enabled = true
+text = "Write the synonym for synonym"
+horizontal_alignment = 1
+
+[node name="Meaning" type="Label" parent="CanvasLayer/UI" unique_id=1181859853]
+layout_mode = 0
+offset_left = 127.0
+offset_top = 188.0
+offset_right = 829.0
+offset_bottom = 228.0
+theme_override_colors/font_color = Color(0.8727283, 0.6787801, 1.540184e-06, 0.8980392)
+text = "to"
+horizontal_alignment = 1
+
+[connection signal="text_submitted" from="CanvasLayer/UI/LineEdit" to="." method="_on_line_edit_text_submitted"]
