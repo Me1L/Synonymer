@@ -16,32 +16,75 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer/UI" unique_id=138200530]
-layout_mode = 0
-offset_left = 213.0
-offset_top = 266.0
-offset_right = 820.0
-offset_bottom = 297.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -303.5
+offset_top = -171.0
+offset_right = 303.5
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
 placeholder_text = "Enter a synonym"
 
 [node name="SynonymLabel" type="RichTextLabel" parent="CanvasLayer/UI" unique_id=632676281]
-layout_mode = 0
-offset_left = 80.0
-offset_top = 142.0
-offset_right = 886.0
-offset_bottom = 194.0
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -403.0
+offset_right = 403.0
+offset_bottom = 52.0
+grow_horizontal = 2
 theme_override_font_sizes/normal_font_size = 34
 bbcode_enabled = true
 text = "Write the synonym for synonym"
 horizontal_alignment = 1
 
 [node name="Meaning" type="Label" parent="CanvasLayer/UI" unique_id=1181859853]
-layout_mode = 0
-offset_left = 127.0
-offset_top = 188.0
-offset_right = 829.0
-offset_bottom = 228.0
+custom_minimum_size = Vector2(1100, 0)
+custom_maximum_size = Vector2(1100, -1)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -550.0
+offset_top = 71.0
+offset_right = 550.0
+offset_bottom = 111.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(0.8727283, 0.6787801, 1.540184e-06, 0.8980392)
+theme_override_font_sizes/font_size = 24
 text = "to"
 horizontal_alignment = 1
 
+[node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/UI" unique_id=1062768970]
+custom_minimum_size = Vector2(1100, 390)
+custom_maximum_size = Vector2(1100, 390)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -550.0
+offset_top = -390.0
+offset_right = 550.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Grid" type="GridContainer" parent="CanvasLayer/UI/ScrollContainer" unique_id=667981648]
+custom_minimum_size = Vector2(1100, 390)
+custom_maximum_size = Vector2(1100, 390)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+columns = 2
+
+[connection signal="focus_exited" from="CanvasLayer/UI/LineEdit" to="." method="_on_line_edit_focus_exited"]
 [connection signal="text_submitted" from="CanvasLayer/UI/LineEdit" to="." method="_on_line_edit_text_submitted"]
