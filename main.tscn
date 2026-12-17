@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://cd88j5k2bav1a"]
 
 [ext_resource type="Script" uid="uid://cw2mkognjolli" path="res://main.gd" id="1_ig7tw"]
+[ext_resource type="FontFile" uid="uid://cd6bjokaaelwe" path="res://ByteBounce.ttf" id="2_0xm2m"]
+
+[sub_resource type="Theme" id="Theme_7ds1c"]
+default_font = ExtResource("2_0xm2m")
 
 [node name="Main" type="Node2D" unique_id=2097957892]
 script = ExtResource("1_ig7tw")
@@ -8,14 +12,17 @@ script = ExtResource("1_ig7tw")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2030379194]
 
 [node name="UI" type="Control" parent="CanvasLayer" unique_id=1127410357]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_7ds1c")
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer/UI" unique_id=138200530]
+texture_filter = 1
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -23,11 +30,12 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -303.5
-offset_top = -171.0
+offset_top = -161.0
 offset_right = 303.5
-offset_bottom = -140.0
+offset_bottom = -130.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_font_sizes/font_size = 24
 placeholder_text = "Enter a synonym"
 
 [node name="SynonymLabel" type="RichTextLabel" parent="CanvasLayer/UI" unique_id=632676281]
@@ -35,11 +43,12 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -403.0
-offset_right = 403.0
-offset_bottom = 52.0
+offset_left = -580.0
+offset_top = 71.0
+offset_right = 574.0
+offset_bottom = 123.0
 grow_horizontal = 2
-theme_override_font_sizes/normal_font_size = 34
+theme_override_font_sizes/normal_font_size = 48
 bbcode_enabled = true
 text = "Write the synonym for synonym"
 horizontal_alignment = 1
@@ -51,40 +60,64 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -550.0
-offset_top = 71.0
-offset_right = 550.0
-offset_bottom = 111.0
+offset_left = -562.0
+offset_top = 113.0
+offset_right = 538.0
+offset_bottom = 153.0
 grow_horizontal = 2
 theme_override_colors/font_color = Color(0.8727283, 0.6787801, 1.540184e-06, 0.8980392)
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 34
 text = "to"
 horizontal_alignment = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="CanvasLayer/UI" unique_id=1062768970]
-custom_minimum_size = Vector2(1100, 390)
-custom_maximum_size = Vector2(1100, 390)
+custom_minimum_size = Vector2(900, 390)
+custom_maximum_size = Vector2(900, 390)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -550.0
-offset_top = -390.0
-offset_right = 550.0
+offset_left = -343.0
+offset_top = -402.0
+offset_right = 557.0
+offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
+vertical_scroll_mode = 2
 
-[node name="Grid" type="GridContainer" parent="CanvasLayer/UI/ScrollContainer" unique_id=667981648]
-custom_minimum_size = Vector2(1100, 390)
-custom_maximum_size = Vector2(1100, 390)
+[node name="Grid" type="VBoxContainer" parent="CanvasLayer/UI/ScrollContainer" unique_id=2063540166]
+custom_minimum_size = Vector2(900, 390)
+custom_maximum_size = Vector2(900, -1)
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/h_separation = 16
-theme_override_constants/v_separation = 16
-columns = 2
+
+[node name="Score" type="RichTextLabel" parent="CanvasLayer/UI" unique_id=546565689]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 0
+offset_left = 412.0
+offset_top = 16.0
+offset_right = 712.0
+offset_bottom = 56.0
+theme_override_colors/default_color = Color(1, 1, 0.47058824, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 20
+theme_override_font_sizes/normal_font_size = 64
+bbcode_enabled = true
+text = "0"
+fit_content = true
+horizontal_alignment = 1
+
+[node name="Skip" type="Button" parent="CanvasLayer/UI" unique_id=1369580754]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 323.0
+offset_right = 195.0
+offset_bottom = 372.0
+theme_override_font_sizes/font_size = 32
+text = "Skip Word"
 
 [connection signal="focus_exited" from="CanvasLayer/UI/LineEdit" to="." method="_on_line_edit_focus_exited"]
 [connection signal="text_submitted" from="CanvasLayer/UI/LineEdit" to="." method="_on_line_edit_text_submitted"]

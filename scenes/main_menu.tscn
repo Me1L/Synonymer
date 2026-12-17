@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://dptx4dnyexuf5"]
+
+[ext_resource type="Script" uid="uid://oy3eythbehtn" path="res://scenes/button.gd" id="1_l6cm7"]
+
+[node name="MainMenu" type="Control" unique_id=1901234092]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="." unique_id=1995601779]
+layout_mode = 0
+offset_left = 434.0
+offset_top = 290.0
+offset_right = 623.0
+offset_bottom = 479.0
+text = "PLAY"
+script = ExtResource("1_l6cm7")

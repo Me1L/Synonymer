@@ -16,7 +16,7 @@ func get_synonyms_list(meaning):
 
 	for synonym in meaning["synonyms"]:
 		if synonym.has("frequency"):
-			synonym_list[synonym["word"]] = synonym["frequency"]
+			synonym_list[synonym["word"]] = snappedf(synonym["frequency"],0.01)
 
 	return synonym_list
 	
