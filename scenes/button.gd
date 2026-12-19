@@ -5,3 +5,4 @@ func change():
 
 func _ready():
 	self.pressed.connect(change)
+	

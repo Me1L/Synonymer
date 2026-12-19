@@ -95,12 +95,11 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="Score" type="RichTextLabel" parent="CanvasLayer/UI" unique_id=546565689]
-custom_minimum_size = Vector2(300, 0)
 layout_mode = 0
-offset_left = 412.0
-offset_top = 16.0
-offset_right = 712.0
-offset_bottom = 56.0
+offset_left = 2.0
+offset_top = 276.0
+offset_right = 198.0
+offset_bottom = 320.0
 theme_override_colors/default_color = Color(1, 1, 0.47058824, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 20
@@ -108,6 +107,7 @@ theme_override_font_sizes/normal_font_size = 64
 bbcode_enabled = true
 text = "0"
 fit_content = true
+tab_size = 6
 horizontal_alignment = 1
 
 [node name="Skip" type="Button" parent="CanvasLayer/UI" unique_id=1369580754]
@@ -118,6 +118,23 @@ offset_right = 195.0
 offset_bottom = 372.0
 theme_override_font_sizes/font_size = 32
 text = "Skip Word"
+
+[node name="TimerLabel" type="Label" parent="CanvasLayer/UI" unique_id=617431790]
+layout_mode = 0
+offset_left = 191.00002
+offset_top = 23.0
+offset_right = 772.59106
+offset_bottom = 56.0
+scale = Vector2(1.2741495, 1.1839236)
+theme_override_colors/font_color = Color(0.923134, 0.32799336, 0.34615007, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 48
+text = "5"
+horizontal_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=570627922]
+wait_time = 20.0
+one_shot = true
 
 [connection signal="focus_exited" from="CanvasLayer/UI/LineEdit" to="." method="_on_line_edit_focus_exited"]
 [connection signal="text_submitted" from="CanvasLayer/UI/LineEdit" to="." method="_on_line_edit_text_submitted"]

@@ -30,30 +30,47 @@ func init(word,point):
 	single_letter.queue_free()
 
 
-func show_all():
+func show_all(won):
+	
 	for i in self.get_children():
 		var letter = i.get_meta("Letter")
 		if letter:
-			change_text(i)
+			change_text(i,won)
 			
-func change_text(word):
+func change_text(word,type):
+
 		word.text = word.get_meta("Letter")
 		var style = word.get_theme_stylebox("normal").duplicate() as StyleBoxFlat
-		style.bg_color = Color(0,1,0,1)
-		word.add_theme_stylebox_override("normal",style)
-		
+		if type=="found":
+			style.bg_color = Color(0,1,0,1)
+			word.add_theme_stylebox_override("normal",style)
+		elif type=="lost":
+			style.bg_color = Color(1,0,0,1)
+			word.add_theme_stylebox_override("normal",style)
+		elif type == "common":
+			style.bg_color = Color(1,1,0,1)
+			word.add_theme_stylebox_override("normal",style)
+			
+			
 func show_common_letters(text):
 	var index = 0
 	var max_index = min(self_word.length()-1,text.length()-1)
+	if text == self.self_word:
+		return 
+	
 	for i in self.get_children():#here i is the childrn letter obj
+		
+		
 		if index>max_index:
 			print('returning')
 			return
 		
-			
-		if i.get_meta("Letter") == text[index]:
-			print("yea lettert is same as texts let"+ i.get_meta("Letter")+" "+text[index])
-			self.change_text(i)
+		var i_text = i.get_meta("Letter")
+		
+		if i_text == text[index] and i.text == "_":
+				
+			print("yea lettert is same as texts let"+ i_text+" "+text[index])
+			self.change_text(i,"common")
 		
 		index+=1
 	
@@ -65,7 +82,7 @@ func show_random_word():
 			continue
 			
 		shown = true
-		self.change_text(random_child)
+		self.change_text(random_child,"found")
 	
 	
 	

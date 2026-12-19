@@ -1,12 +1,15 @@
 extends Node2D
-
+@onready var timer_label = $CanvasLayer/UI/TimerLabel
 @onready var synonym_label = $CanvasLayer/UI/SynonymLabel
 @onready var meaning_label = $CanvasLayer/UI/Meaning
 @onready var score_label = $CanvasLayer/UI/Score
 
 @onready var text_box = $CanvasLayer/UI/LineEdit
 @onready var grid = $CanvasLayer/UI/ScrollContainer/Grid
+
 @onready var letter = preload("res://scenes/letters.tscn")
+
+@onready var game_timer = $Timer
 
 @onready var skip = $CanvasLayer/UI/Skip
 
@@ -15,7 +18,8 @@ var score = 0:
 	set(value):
 		score=value
 		score_label.text = str(value)
-		
+
+
 var current_synfreq
 var current_asked:
 	set(value):
@@ -23,14 +27,28 @@ var current_asked:
 		current_asked = value
 		
 		
+		
+		
+
 func skip_func():
 	print('skipped')
 	choose_new()
 	text_box.grab_focus.call_deferred()
 	
-		
-func _ready():
+func time_finished():
+	print("time finished, your final score: "+ str(score))
+	for i in grid.get_children():
+		if i.get_meta("Found"):
+			continue
+		i.show_all("lost")
 	
+func _process(_delta):
+	timer_label.text = str(snappedf(game_timer.time_left,0.1))
+	
+	
+func _ready():
+	game_timer.timeout.connect(time_finished)
+	game_timer.start()
 	score = 0
 	
 	text_box.keep_editing_on_text_submit = true
@@ -74,7 +92,7 @@ func show_full_word(text):
 	
 	
 	var letter_to_show = grid.get_node(text)
-	letter_to_show.show_all()
+	letter_to_show.show_all("found")
 	letter_to_show.set_meta("Found",true)
 	 
 	var rarity_label = letter_to_show.get_node("points")
@@ -113,7 +131,7 @@ func show_common_letters(text):
 	for word in grid.get_children():
 		word.show_common_letters(text)
 	
-func _on_line_edit_text_submitted(text): # text submitted, main part
+func _on_line_edit_text_submitted(text): # text submitted, main part i always forget wt this is caled long comment helps find it easier
 	if text in said:
 		return
 		
@@ -142,6 +160,7 @@ func check_found_all():
 			return false
 			
 	return true
+
 
 func _on_line_edit_focus_exited():
 	print('focus exited')
