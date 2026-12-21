@@ -3,6 +3,7 @@ var synonyms
 var words = []
 
 
+
 func _init():
 	var synonymsfile = FileAccess.open("res://abc_synonyms.json",FileAccess.READ)
 	if synonymsfile == null:

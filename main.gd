@@ -1,19 +1,33 @@
 extends Node2D
+
+#gui however yes labels
 @onready var timer_label = $CanvasLayer/UI/TimerLabel
 @onready var synonym_label = $CanvasLayer/UI/SynonymLabel
 @onready var meaning_label = $CanvasLayer/UI/Meaning
 @onready var score_label = $CanvasLayer/UI/Score
 
+#gui however not labels
 @onready var text_box = $CanvasLayer/UI/LineEdit
 @onready var grid = $CanvasLayer/UI/ScrollContainer/Grid
-
+@onready var joker_holder = $CanvasLayer/UI/JokerThings/JokerHolder
+#preloads
 @onready var letter = preload("res://scenes/letters.tscn")
 
+#idk, things
 @onready var game_timer = $Timer
 
+#buttons
 @onready var skip = $CanvasLayer/UI/Skip
 
+
+
+#SOOOUNDS
+@onready var got_wrong_sfx = $Sounds/GotWrong
+@onready var got_right_sfx = $Sounds/GotRight
+
+#Eh
 var said = []
+var current_pitch = 0.8
 var score = 0:
 	set(value):
 		score=value
@@ -47,6 +61,7 @@ func _process(_delta):
 	
 	
 func _ready():
+	GameSession.show_jokers(joker_holder)
 	game_timer.timeout.connect(time_finished)
 	game_timer.start()
 	score = 0
@@ -57,15 +72,23 @@ func _ready():
 	skip.pressed.connect(skip_func)
 	choose_new()
 	
+	
+
+	
 func choose_new():
 	said = []
 	for i in grid.get_children():
 		i.queue_free()
 	current_asked = synonyms.get_random_word()
+	while current_synfreq["syn_freq"].is_empty():
+		current_asked = synonyms.get_random_word()
+	
 	synonym_label.text = "Write the synonyms for: [color=red]%s[/color]"%current_asked
 	meaning_label.text = current_synfreq["meaning"]
 	
 	print(current_synfreq["syn_freq"])
+	
+	
 	show_incomplete_words()
 	
 	
@@ -131,8 +154,17 @@ func show_common_letters(text):
 	for word in grid.get_children():
 		word.show_common_letters(text)
 	
+func got_wrong():#bumahh function only for playing one sound
+		got_wrong_sfx.play()
+		got_wrong_sfx.pitch_scale = randf_range(0.9, 1.1) 
+		current_pitch = 0.8
+	
 func _on_line_edit_text_submitted(text): # text submitted, main part i always forget wt this is caled long comment helps find it easier
-	if text in said:
+	if text in said: # u got it wrong also, cuz u alr sent
+		got_wrong()
+		return
+	if game_timer.time_left == 0:
+		got_wrong()
 		return
 		
 	said.append(text)
@@ -141,13 +173,18 @@ func _on_line_edit_text_submitted(text): # text submitted, main part i always fo
 	text_box.grab_focus.call_deferred()
 	
 	
-	if not current_synfreq["syn_freq"].has(text):
+	if not current_synfreq["syn_freq"].has(text):#uh uh u got it wrong
+		got_wrong()
 		return
+		
+		
 	var current_score = (current_synfreq["syn_freq"])[text]
 	var rarity = get_rarity_score(current_score)
-	print(text+": "+str(rarity))
 	score+=rarity
 	
+	got_right_sfx.play()
+	got_right_sfx.pitch_scale = current_pitch
+	current_pitch += 0.1
 	show_full_word(text)
 	show_common_letters(text)
 	if check_found_all():

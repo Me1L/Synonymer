@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://wcvld3t42mws"]
+
+[ext_resource type="Script" uid="uid://d31faumhu4a3l" path="res://joker_framework/ui/panels_abilty_jokers/joker_ui.gd" id="1_8uof7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8uof7"]
+bg_color = Color(0, 0, 0, 0.392157)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qv6a6"]
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvk1m"]
+bg_color = Color(0.172199, 0.192715, 0.234516, 1)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.720467, 0.720468, 0.720467, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fahww"]
+bg_color = Color(0.829897, 0.724895, 0.571063, 1)
+border_width_bottom = 7
+border_color = Color(0.631476, 0.520697, 0.194251, 1)
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="JokerUi" type="Control" unique_id=1945118257]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 3
+anchors_preset = 0
+pivot_offset = Vector2(78, 85)
+script = ExtResource("1_8uof7")
+
+[node name="shadow" type="Panel" parent="." unique_id=455497458]
+layout_mode = 0
+offset_top = -2.0
+offset_right = 150.0
+offset_bottom = 148.0
+pivot_offset = Vector2(78, 108)
+theme_override_styles/panel = SubResource("StyleBoxFlat_8uof7")
+
+[node name="ArtContainer" type="Panel" parent="." unique_id=1034065538]
+clip_children = 1
+layout_mode = 0
+offset_left = 5.0
+offset_top = -9.0
+offset_right = 155.0
+offset_bottom = 141.0
+pivot_offset = Vector2(76, 88)
+theme_override_styles/panel = SubResource("StyleBoxFlat_qv6a6")
+
+[node name="Joker_Art" type="TextureRect" parent="ArtContainer" unique_id=944564068]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -3.5
+offset_bottom = 3.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(77, 90)
+expand_mode = 1
+
+[node name="Description_Panel" type="Panel" parent="." unique_id=1770762897]
+visible = false
+z_index = 100
+z_as_relative = false
+layout_mode = 0
+offset_left = -101.0
+offset_top = -4.0
+offset_right = 258.0
+offset_bottom = 216.0
+pivot_offset = Vector2(179, 110)
+theme_override_styles/panel = SubResource("StyleBoxFlat_bvk1m")
+
+[node name="MarginContainer" type="MarginContainer" parent="Description_Panel" unique_id=230815511]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="MainContainer" type="VBoxContainer" parent="Description_Panel/MarginContainer" unique_id=1435532080]
+layout_mode = 2
+size_flags_stretch_ratio = 10.0
+
+[node name="Name" type="RichTextLabel" parent="Description_Panel/MarginContainer/MainContainer" unique_id=363842737]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.5
+theme_override_font_sizes/normal_font_size = 28
+bbcode_enabled = true
+text = "[center]Faceless Joker[/center]"
+scroll_active = false
+
+[node name="ScrollBox" type="ScrollContainer" parent="Description_Panel/MarginContainer/MainContainer" unique_id=500808784]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 8.0
+
+[node name="AbilityContainer" type="VBoxContainer" parent="Description_Panel/MarginContainer/MainContainer/ScrollBox" unique_id=1216352670]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+alignment = 1
+
+[node name="Rarity" type="RichTextLabel" parent="Description_Panel/MarginContainer/MainContainer" unique_id=303966855]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.1
+theme_override_font_sizes/normal_font_size = 15
+theme_override_styles/normal = SubResource("StyleBoxFlat_fahww")
+bbcode_enabled = true
+text = "[center]Common[/center]"
+scroll_active = false

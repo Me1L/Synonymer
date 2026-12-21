@@ -62,14 +62,12 @@ func show_common_letters(text):
 		
 		
 		if index>max_index:
-			print('returning')
 			return
 		
 		var i_text = i.get_meta("Letter")
 		
 		if i_text == text[index] and i.text == "_":
 				
-			print("yea lettert is same as texts let"+ i_text+" "+text[index])
 			self.change_text(i,"common")
 		
 		index+=1
