@@ -10,6 +10,8 @@ extends Node2D
 @onready var text_box = $CanvasLayer/UI/LineEdit
 @onready var grid = $CanvasLayer/UI/ScrollContainer/Grid
 @onready var joker_holder = $CanvasLayer/UI/JokerThings/JokerHolder
+@onready var play_again = $CanvasLayer/UI/PlayAgain
+
 #preloads
 @onready var letter = preload("res://scenes/letters.tscn")
 
@@ -27,7 +29,9 @@ extends Node2D
 
 #Eh
 var said = []
-var current_pitch = 0.8
+var current_pitch = 0.8:
+	set(value):
+		current_pitch = min(value,1.5)
 var score = 0:
 	set(value):
 		score=value
@@ -43,25 +47,36 @@ var current_asked:
 		
 		
 		
-
+var skip_loop = false
 func skip_func():
 	print('skipped')
-	choose_new()
-	text_box.grab_focus.call_deferred()
-	
-func time_finished():
-	print("time finished, your final score: "+ str(score))
+	if skip_loop == false:
+		show_failed()
+		skip_loop = true
+		
+	elif skip_loop:
+		choose_new()
+		text_box.grab_focus.call_deferred()
+		skip_loop = false
+		
+		
+func show_failed():
 	for i in grid.get_children():
-		if i.get_meta("Found"):
-			continue
 		i.show_all("lost")
+
+func time_finished():
+	synonym_label.text = "Your Final Score Is " + str(score)
+	show_failed()
+	play_again.show()
 	
 func _process(_delta):
 	timer_label.text = str(snappedf(game_timer.time_left,0.1))
 	
 	
+func play_again_func():
+	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	
 func _ready():
-	GameSession.show_jokers(joker_holder)
 	game_timer.timeout.connect(time_finished)
 	game_timer.start()
 	score = 0
@@ -70,6 +85,7 @@ func _ready():
 	text_box.grab_focus()
 	
 	skip.pressed.connect(skip_func)
+	play_again.pressed.connect(play_again_func)
 	choose_new()
 	
 	
@@ -78,9 +94,11 @@ func _ready():
 func choose_new():
 	said = []
 	for i in grid.get_children():
-		i.queue_free()
+		i.free()
+		
 	current_asked = synonyms.get_random_word()
 	while current_synfreq["syn_freq"].is_empty():
+		print("choosing new wrod")
 		current_asked = synonyms.get_random_word()
 	
 	synonym_label.text = "Write the synonyms for: [color=red]%s[/color]"%current_asked
@@ -113,8 +131,8 @@ func show_full_word(text):
 	var tween = create_tween()
 	tween.set_parallel(true)
 	
-	
 	var letter_to_show = grid.get_node(text)
+		
 	letter_to_show.show_all("found")
 	letter_to_show.set_meta("Found",true)
 	 
@@ -154,17 +172,18 @@ func show_common_letters(text):
 	for word in grid.get_children():
 		word.show_common_letters(text)
 	
-func got_wrong():#bumahh function only for playing one sound
+func got_wrong():# function only for playing one sound
 		got_wrong_sfx.play()
 		got_wrong_sfx.pitch_scale = randf_range(0.9, 1.1) 
 		current_pitch = 0.8
 	
 func _on_line_edit_text_submitted(text): # text submitted, main part i always forget wt this is caled long comment helps find it easier
-	if text in said: # u got it wrong also, cuz u alr sent
+	if text in said: 
 		got_wrong()
 		return
-	if game_timer.time_left == 0:
-		got_wrong()
+		
+	if game_timer.time_left == 0.0:
+		got_wrong() 
 		return
 		
 	said.append(text)
@@ -173,7 +192,7 @@ func _on_line_edit_text_submitted(text): # text submitted, main part i always fo
 	text_box.grab_focus.call_deferred()
 	
 	
-	if not current_synfreq["syn_freq"].has(text):#uh uh u got it wrong
+	if not current_synfreq["syn_freq"].has(text):
 		got_wrong()
 		return
 		

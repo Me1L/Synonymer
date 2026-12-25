@@ -45,6 +45,8 @@ func change_text(word,type):
 			style.bg_color = Color(0,1,0,1)
 			word.add_theme_stylebox_override("normal",style)
 		elif type=="lost":
+			if self.get_meta("Found") == true:
+				return
 			style.bg_color = Color(1,0,0,1)
 			word.add_theme_stylebox_override("normal",style)
 		elif type == "common":
